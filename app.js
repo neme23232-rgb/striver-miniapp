@@ -14,36 +14,36 @@ const STICKERS = [
   "050", "052", "053", "054", "055", "058", "059"
 ];
 
-// Координаты в 512x512 Lottie и parentInd (ind анимированного слоя из .tgs)
+// Конфиг шаблонов: offsetX, offsetY (в 512x512), size, scale, rotation, color, parentInd
 const PRESETS = {
-  "003": { x: 256, y: 244, size: 68, rot: -18, color: "#ffffff", parentInd: 53 },
-  "009": { x: 256, y: 108, size: 52, rot: 0, color: "#ff4da6", parentInd: 24 },
-  "010": { x: 256, y: 108, size: 52, rot: 0, color: "#ff4da6", parentInd: 24 },
-  "011": { x: 248, y: 256, size: 48, rot: 22, color: "#ffffff", parentInd: 27 },
-  "012": { x: 256, y: 280, size: 62, rot: -16, color: "#ffffff", parentInd: 53 },
-  "013": { x: 244, y: 214, size: 48, rot: -10, color: "#ffffff", parentInd: null },
-  "014": { x: 248, y: 206, size: 48, rot: -12, color: "#ffffff", parentInd: null },
-  "015": { x: 248, y: 214, size: 48, rot: -10, color: "#ffffff", parentInd: 1 },
-  "016": { x: 256, y: 220, size: 74, rot: 0, color: "#d95d00", parentInd: null },
-  "017": { x: 346, y: 324, size: 40, rot: -4, color: "#3b4252", parentInd: null },
-  "018": { x: 256, y: 66, size: 40, rot: 0, color: "#d8dee9", parentInd: null },
-  "019": { x: 224, y: 292, size: 34, rot: 36, color: "#ffffff", parentInd: 6 },
-  "020": { x: 256, y: 240, size: 78, rot: 0, color: "#ff99dd", parentInd: null },
-  "022": { x: 256, y: 390, size: 44, rot: 0, color: "#ffffff", parentInd: 38 },
-  "023": { x: 256, y: 272, size: 44, rot: 0, color: "#ffffff", parentInd: null },
-  "024": { x: 284, y: 172, size: 68, rot: -12, color: "#d96b00", parentInd: 15 },
-  "040": { x: 256, y: 86, size: 40, rot: 0, color: "#ffccd5", parentInd: null },
-  "044": { x: 244, y: 338, size: 44, rot: 0, color: "#434c5e", parentInd: null },
-  "047": { x: 276, y: 358, size: 36, rot: 0, color: "#ffffff", parentInd: 7 },
-  "048": { x: 256, y: 244, size: 78, rot: 0, color: "#990018", parentInd: null },
-  "049": { x: 256, y: 244, size: 78, rot: 0, color: "#7a0012", parentInd: null },
-  "050": { x: 256, y: 402, size: 44, rot: 0, color: "#88c0ff", parentInd: null },
-  "052": { x: 166, y: 342, size: 36, rot: 12, color: "#434c5e", parentInd: null },
-  "053": { x: 236, y: 292, size: 52, rot: 0, color: "#8c6239", parentInd: 15 },
-  "054": { x: 224, y: 414, size: 46, rot: 0, color: "#ffffff", parentInd: null },
-  "055": { x: 284, y: 172, size: 68, rot: -12, color: "#d96b00", parentInd: 15 },
-  "058": { x: 256, y: 106, size: 30, rot: 0, color: "#ffffff", parentInd: 6 },
-  "059": { x: 256, y: 244, size: 56, rot: 0, color: "#ffffff", parentInd: 32 }
+  "003": { offsetX: 256, offsetY: 244, size: 68, scale: 100, rotation: -18, color: "#ffffff", parentInd: 53 },
+  "009": { offsetX: 256, offsetY: 102, size: 52, scale: 100, rotation: 0, color: "#ff4da6", parentInd: 24 },
+  "010": { offsetX: 256, offsetY: 102, size: 52, scale: 100, rotation: 0, color: "#ff4da6", parentInd: 24 },
+  "011": { offsetX: 248, offsetY: 256, size: 48, scale: 100, rotation: 22, color: "#ffffff", parentInd: 27 },
+  "012": { offsetX: 256, offsetY: 280, size: 62, scale: 100, rotation: -16, color: "#ffffff", parentInd: 53 },
+  "013": { offsetX: 244, offsetY: 214, size: 48, scale: 100, rotation: -10, color: "#ffffff", parentInd: null },
+  "014": { offsetX: 248, offsetY: 206, size: 48, scale: 100, rotation: -12, color: "#ffffff", parentInd: null },
+  "015": { offsetX: 248, offsetY: 214, size: 48, scale: 100, rotation: -10, color: "#ffffff", parentInd: 1 },
+  "016": { offsetX: 256, offsetY: 220, size: 74, scale: 100, rotation: 0, color: "#d95d00", parentInd: null },
+  "017": { offsetX: 346, offsetY: 324, size: 40, scale: 100, rotation: -4, color: "#3b4252", parentInd: null },
+  "018": { offsetX: 256, offsetY: 66, size: 40, scale: 100, rotation: 0, color: "#d8dee9", parentInd: null },
+  "019": { offsetX: 224, offsetY: 292, size: 34, scale: 100, rotation: 36, color: "#ffffff", parentInd: 6 },
+  "020": { offsetX: 256, offsetY: 240, size: 78, scale: 100, rotation: 0, color: "#ff99dd", parentInd: null },
+  "022": { offsetX: 256, offsetY: 390, size: 44, scale: 100, rotation: 0, color: "#ffffff", parentInd: 38 },
+  "023": { offsetX: 256, offsetY: 272, size: 44, scale: 100, rotation: 0, color: "#ffffff", parentInd: null },
+  "024": { offsetX: 284, offsetY: 172, size: 68, scale: 100, rotation: -12, color: "#d96b00", parentInd: 15 },
+  "040": { offsetX: 256, offsetY: 86, size: 40, scale: 100, rotation: 0, color: "#ffccd5", parentInd: null },
+  "044": { offsetX: 244, offsetY: 338, size: 44, scale: 100, rotation: 0, color: "#434c5e", parentInd: null },
+  "047": { offsetX: 276, offsetY: 358, size: 36, scale: 100, rotation: 0, color: "#ffffff", parentInd: 7 },
+  "048": { offsetX: 256, offsetY: 244, size: 78, scale: 100, rotation: 0, color: "#990018", parentInd: null },
+  "049": { offsetX: 256, offsetY: 244, size: 78, scale: 100, rotation: 0, color: "#7a0012", parentInd: null },
+  "050": { offsetX: 256, offsetY: 402, size: 44, scale: 100, rotation: 0, color: "#88c0ff", parentInd: null },
+  "052": { offsetX: 166, offsetY: 342, size: 36, scale: 100, rotation: 12, color: "#434c5e", parentInd: null },
+  "053": { offsetX: 236, offsetY: 292, size: 52, scale: 100, rotation: 0, color: "#8c6239", parentInd: 15 },
+  "054": { offsetX: 224, offsetY: 414, size: 46, scale: 100, rotation: 0, color: "#ffffff", parentInd: null },
+  "055": { offsetX: 284, offsetY: 172, size: 68, scale: 100, rotation: -12, color: "#d96b00", parentInd: 15 },
+  "058": { offsetX: 256, offsetY: 106, size: 30, scale: 100, rotation: 0, color: "#ffffff", parentInd: 6 },
+  "059": { offsetX: 256, offsetY: 244, size: 56, scale: 100, rotation: 0, color: "#ffffff", parentInd: 32 }
 };
 
 let currentStep = 1;
@@ -169,15 +169,14 @@ function textToLottieShapes(text, font, fontSize, colorHex) {
   }];
 }
 
-function getLayerStaticPos(layer) {
-  const p = layer?.ks?.p;
-  if (!p) return [0, 0];
-  if (p.a === 0 && Array.isArray(p.k)) return [p.k[0] || 0, p.k[1] || 0];
-  if (p.a === 1 && Array.isArray(p.k) && p.k[0]?.s) return [p.k[0].s[0] || 0, p.k[0].s[1] || 0];
+function getLayerProp(prop) {
+  if (!prop) return [0, 0];
+  if (prop.a === 0 && Array.isArray(prop.k)) return [prop.k[0] || 0, prop.k[1] || 0];
+  if (prop.a === 1 && Array.isArray(prop.k) && prop.k[0]?.s) return [prop.k[0].s[0] || 0, prop.k[0].s[1] || 0];
   return [0, 0];
 }
 
-// Внедрение векторного слоя текста внутрь Lottie JSON с привязкой к parent
+// Внедрение векторного слоя текста внутрь Lottie JSON с привязкой к parent (учитывая p и a родителя)
 function buildModifiedLottie(baseJson, card) {
   const clone = JSON.parse(JSON.stringify(baseJson));
   const shapes = textToLottieShapes(card.text, loadedFont, card.size, card.color);
@@ -193,14 +192,16 @@ function buildModifiedLottie(baseJson, card) {
   if (parentInd != null) {
     const parentLayer = layers.find(l => l.ind === parentInd);
     if (parentLayer) {
-      const [px, py] = getLayerStaticPos(parentLayer);
-      posX = round2(card.x - px);
-      posY = round2(card.y - py);
+      const [px, py] = getLayerProp(parentLayer.ks?.p);
+      const [ax, ay] = getLayerProp(parentLayer.ks?.a);
+      posX = round2(card.x - px + ax);
+      posY = round2(card.y - py + ay);
     } else {
       parentInd = null;
     }
   }
 
+  const sc = card.scale ?? 100;
   const textLayer = {
     ddd: 0,
     ind: maxInd + 1,
@@ -212,7 +213,7 @@ function buildModifiedLottie(baseJson, card) {
       r: { a: 0, k: card.rot },
       p: { a: 0, k: [posX, posY, 0] },
       a: { a: 0, k: [0, 0, 0] },
-      s: { a: 0, k: [100, 100, 100] }
+      s: { a: 0, k: [sc, sc, 100] }
     },
     ao: 0,
     shapes,
@@ -256,8 +257,8 @@ async function loadStickerJson(id) {
 }
 
 function makeCard(stickerId, text = "") {
-  const p = PRESETS[stickerId] || { x: 256, y: 256, size: 48, rot: 0, color: "#ffffff", parentInd: null };
-  return { stickerId, text, color: p.color, x: p.x, y: p.y, size: p.size, rot: p.rot, parentInd: p.parentInd };
+  const p = PRESETS[stickerId] || { offsetX: 256, offsetY: 256, size: 48, scale: 100, rotation: 0, color: "#ffffff", parentInd: null };
+  return { stickerId, text, color: p.color, x: p.offsetX, y: p.offsetY, size: p.size, scale: p.scale ?? 100, rot: p.rotation, parentInd: p.parentInd };
 }
 
 function renderCardsBar() {
@@ -308,15 +309,29 @@ async function rebuildLiveLottiePreview() {
   }
 }
 
+const sizeRange = document.getElementById("sizeRange");
+const xRange = document.getElementById("xRange");
+const yRange = document.getElementById("yRange");
+const rotRange = document.getElementById("rotRange");
+
 function syncActiveCardUI() {
   const card = cards[activeCardIdx];
   textInput.value = card.text;
   charCounter.textContent = `${card.text.length} / 12`;
   colorPicker.value = card.color;
   colorDot.style.background = card.color;
+  sizeRange.value = card.size;
+  xRange.value = card.x;
+  yRange.value = card.y;
+  rotRange.value = card.rot;
   renderCardsBar();
   rebuildLiveLottiePreview();
 }
+
+sizeRange.addEventListener("input", e => { cards[activeCardIdx].size = Number(e.target.value); rebuildLiveLottiePreview(); });
+xRange.addEventListener("input", e => { cards[activeCardIdx].x = Number(e.target.value); rebuildLiveLottiePreview(); });
+yRange.addEventListener("input", e => { cards[activeCardIdx].y = Number(e.target.value); rebuildLiveLottiePreview(); });
+rotRange.addEventListener("input", e => { cards[activeCardIdx].rot = Number(e.target.value); rebuildLiveLottiePreview(); });
 
 async function openStep2WithTemplate(id) {
   selectedTemplate = id;
