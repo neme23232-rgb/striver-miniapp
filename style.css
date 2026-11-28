@@ -219,6 +219,21 @@ body {
   gap: 10px;
 }
 
+.sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slider-row {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--hint);
+}
+
 .color-btn {
   position: relative;
   display: flex;
