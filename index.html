@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sticker Pack Builder — Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="lottie.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <div class="steps-header">
+        <span class="step-label" id="stepLabel">Шаг 1 из 3 — Выбор шаблона</span>
+        <span class="step-num" id="stepNum">1/3</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 33.33%"></div>
+      </div>
+    </header>
+
+    <!-- ШАГ 1: Выбор шаблона -->
+    <section class="step-screen active" id="step1">
+      <p class="subtitle">Выбери анимированный .tgs шаблон с пустым местом под твой текст:</p>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- ШАГ 2: Ваш текст -->
+    <section class="step-screen" id="step2">
+      <div class="cards-bar" id="cardsBar"></div>
+
+      <div class="preview-card">
+        <div class="stage" id="stage">
+          <div id="lottieContainer" class="lottie-layer"></div>
+          <div class="text-overlay">
+            <span id="textPreview">Привет</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="input-header">
+          <label for="textInput">Ваш текст</label>
+          <span class="char-counter" id="charCounter">0 / 12</span>
+        </div>
+        <input
+          id="textInput"
+          type="text"
+          maxlength="12"
+          placeholder="Кириллица, латиница, цифры..."
+          autocomplete="off"
+        />
+
+        <div class="action-row">
+          <label class="color-btn">
+            <span class="color-dot" id="colorDot"></span>
+            <span>Цвет</span>
+            <input id="colorPicker" type="color" value="#ffffff" />
+          </label>
+          <button id="btnAddMore" class="btn btn-secondary" type="button">+ Ещё одна</button>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button id="btnBack1" class="btn btn-ghost" type="button">← Назад</button>
+        <button id="btnToStep3" class="btn btn-primary" type="button">Далее →</button>
+      </div>
+    </section>
+
+    <!-- ШАГ 3: Как забрать -->
+    <section class="step-screen" id="step3">
+      <div class="summary-pill" id="summaryPill">В паке: 1 стикер</div>
+
+      <div class="format-list" id="formatList">
+        <label class="format-card active">
+          <input type="radio" name="packFormat" value="emoji" checked />
+          <div class="format-info">
+            <strong>Эмодзи-пак (100×100 px)</strong>
+            <span>Премиум-эмодзи для сообщений и реакций в Telegram</span>
+          </div>
+        </label>
+        <label class="format-card">
+          <input type="radio" name="packFormat" value="sticker" />
+          <div class="format-info">
+            <strong>Стикер-пак (512×512 px)</strong>
+            <span>Полноразмерный анимированный стикерпак в Telegram</span>
+          </div>
+        </label>
+        <label class="format-card">
+          <input type="radio" name="packFormat" value="zip" />
+          <div class="format-info">
+            <strong>Архив TGS (.zip)</strong>
+            <span>Скачать все сгенерированные .tgs файлы одним архивом</span>
+          </div>
+        </label>
+      </div>
+
+      <div class="controls">
+        <div class="input-header">
+          <label for="packTitleInput">Название пака</label>
+        </div>
+        <input
+          id="packTitleInput"
+          type="text"
+          maxlength="48"
+          placeholder="Например: Мой крутой пак"
+          value="My Custom Pack"
+        />
+        <label class="toggle-row">
+          <span>Без подписи бота в названии</span>
+          <input id="noBotSuffix" type="checkbox" />
+          <span class="toggle-switch"></span>
+        </label>
+      </div>
+
+      <div class="status-box" id="statusBox" hidden></div>
+
+      <div class="nav-row">
+        <button id="btnBack2" class="btn btn-ghost" type="button">← Назад</button>
+        <button id="btnSubmit" class="btn btn-primary" type="button">Создать пак</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
