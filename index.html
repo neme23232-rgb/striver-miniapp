@@ -6,6 +6,8 @@
   <title>Sticker Pack Builder — Mini App</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="lottie.min.js"></script>
+  <script src="opentype.min.js"></script>
+  <script src="pako.min.js"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -33,15 +35,13 @@
       <div class="preview-card">
         <div class="stage" id="stage">
           <div id="lottieContainer" class="lottie-layer"></div>
-          <div class="text-overlay">
-            <span id="textPreview">Привет</span>
-          </div>
         </div>
+        <div class="tgs-size-badge" id="tgsSizeBadge">Размер .tgs: —</div>
       </div>
 
       <div class="controls">
         <div class="input-header">
-          <label for="textInput">Ваш текст</label>
+          <label for="textInput">Ваш текст (вектор внутри .tgs)</label>
           <span class="char-counter" id="charCounter">0 / 12</span>
         </div>
         <input
@@ -60,6 +60,7 @@
           </label>
           <button id="btnAddMore" class="btn btn-secondary" type="button">+ Ещё одна</button>
         </div>
+        <button id="btnDownloadTgs" class="btn btn-ghost" type="button">Скачать этот .tgs</button>
       </div>
 
       <div class="nav-row">
