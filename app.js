@@ -4,8 +4,8 @@ if (tg) {
   tg.expand();
 }
 
-// URL твоего FastAPI бэкенда (замени при деплое)
-const API_BASE_URL = "";
+const API_BASE_URL = "https://countries-gadgets-saturn-waves.trycloudflare.com";
+const MAX_TGS_BYTES = 65536;
 
 const STICKERS = [
   "003", "009", "010", "011", "012", "013", "014",
@@ -14,36 +14,36 @@ const STICKERS = [
   "050", "052", "053", "054", "055", "058", "059"
 ];
 
-// Координаты области текста (для 260x260 превью; на бэкенде масштабируется к 512x512)
+// Координаты в 512x512 Lottie и parentInd (ind анимированного слоя из .tgs)
 const PRESETS = {
-  "003": { x: 0, y: -6, size: 34, rot: -18, color: "#ffffff" },
-  "009": { x: 0, y: -76, size: 26, rot: 0, color: "#ff4da6" },
-  "010": { x: 0, y: -76, size: 26, rot: 0, color: "#ff4da6" },
-  "011": { x: -4, y: 0, size: 24, rot: 22, color: "#ffffff" },
-  "012": { x: 0, y: 12, size: 32, rot: -16, color: "#ffffff" },
-  "013": { x: -6, y: -22, size: 24, rot: -10, color: "#ffffff" },
-  "014": { x: -4, y: -26, size: 24, rot: -12, color: "#ffffff" },
-  "015": { x: -4, y: -22, size: 24, rot: -10, color: "#ffffff" },
-  "016": { x: 0, y: -18, size: 38, rot: 0, color: "#d95d00" },
-  "017": { x: 46, y: 34, size: 20, rot: -4, color: "#3b4252" },
-  "018": { x: 0, y: -96, size: 20, rot: 0, color: "#d8dee9" },
-  "019": { x: -16, y: 18, size: 17, rot: 36, color: "#ffffff" },
-  "020": { x: 0, y: -8, size: 40, rot: 0, color: "#ff99dd" },
-  "022": { x: 0, y: 68, size: 22, rot: 0, color: "#ffffff" },
-  "023": { x: 0, y: 8, size: 22, rot: 0, color: "#ffffff" },
-  "024": { x: 14, y: -42, size: 34, rot: -12, color: "#d96b00" },
-  "040": { x: 0, y: -86, size: 20, rot: 0, color: "#ffccd5" },
-  "044": { x: -6, y: 42, size: 22, rot: 0, color: "#434c5e" },
-  "047": { x: 10, y: 52, size: 18, rot: 0, color: "#ffffff" },
-  "048": { x: 0, y: -6, size: 40, rot: 0, color: "#990018" },
-  "049": { x: 0, y: -6, size: 40, rot: 0, color: "#7a0012" },
-  "050": { x: 0, y: 74, size: 22, rot: 0, color: "#88c0ff" },
-  "052": { x: -46, y: 44, size: 18, rot: 12, color: "#434c5e" },
-  "053": { x: -10, y: 18, size: 26, rot: 0, color: "#8c6239" },
-  "054": { x: -16, y: 80, size: 22, rot: 0, color: "#ffffff" },
-  "055": { x: 14, y: -42, size: 34, rot: -12, color: "#d96b00" },
-  "058": { x: 0, y: -76, size: 15, rot: 0, color: "#ffffff" },
-  "059": { x: 0, y: -6, size: 28, rot: 0, color: "#ffffff" }
+  "003": { x: 256, y: 244, size: 68, rot: -18, color: "#ffffff", parentInd: 53 },
+  "009": { x: 256, y: 108, size: 52, rot: 0, color: "#ff4da6", parentInd: 24 },
+  "010": { x: 256, y: 108, size: 52, rot: 0, color: "#ff4da6", parentInd: 24 },
+  "011": { x: 248, y: 256, size: 48, rot: 22, color: "#ffffff", parentInd: 27 },
+  "012": { x: 256, y: 280, size: 62, rot: -16, color: "#ffffff", parentInd: 53 },
+  "013": { x: 244, y: 214, size: 48, rot: -10, color: "#ffffff", parentInd: null },
+  "014": { x: 248, y: 206, size: 48, rot: -12, color: "#ffffff", parentInd: null },
+  "015": { x: 248, y: 214, size: 48, rot: -10, color: "#ffffff", parentInd: 1 },
+  "016": { x: 256, y: 220, size: 74, rot: 0, color: "#d95d00", parentInd: null },
+  "017": { x: 346, y: 324, size: 40, rot: -4, color: "#3b4252", parentInd: null },
+  "018": { x: 256, y: 66, size: 40, rot: 0, color: "#d8dee9", parentInd: null },
+  "019": { x: 224, y: 292, size: 34, rot: 36, color: "#ffffff", parentInd: 6 },
+  "020": { x: 256, y: 240, size: 78, rot: 0, color: "#ff99dd", parentInd: null },
+  "022": { x: 256, y: 390, size: 44, rot: 0, color: "#ffffff", parentInd: 38 },
+  "023": { x: 256, y: 272, size: 44, rot: 0, color: "#ffffff", parentInd: null },
+  "024": { x: 284, y: 172, size: 68, rot: -12, color: "#d96b00", parentInd: 15 },
+  "040": { x: 256, y: 86, size: 40, rot: 0, color: "#ffccd5", parentInd: null },
+  "044": { x: 244, y: 338, size: 44, rot: 0, color: "#434c5e", parentInd: null },
+  "047": { x: 276, y: 358, size: 36, rot: 0, color: "#ffffff", parentInd: 7 },
+  "048": { x: 256, y: 244, size: 78, rot: 0, color: "#990018", parentInd: null },
+  "049": { x: 256, y: 244, size: 78, rot: 0, color: "#7a0012", parentInd: null },
+  "050": { x: 256, y: 402, size: 44, rot: 0, color: "#88c0ff", parentInd: null },
+  "052": { x: 166, y: 342, size: 36, rot: 12, color: "#434c5e", parentInd: null },
+  "053": { x: 236, y: 292, size: 52, rot: 0, color: "#8c6239", parentInd: 15 },
+  "054": { x: 224, y: 414, size: 46, rot: 0, color: "#ffffff", parentInd: null },
+  "055": { x: 284, y: 172, size: 68, rot: -12, color: "#d96b00", parentInd: 15 },
+  "058": { x: 256, y: 106, size: 30, rot: 0, color: "#ffffff", parentInd: 6 },
+  "059": { x: 256, y: 244, size: 56, rot: 0, color: "#ffffff", parentInd: 32 }
 };
 
 let currentStep = 1;
@@ -51,6 +51,8 @@ let selectedTemplate = "054";
 let cards = [];
 let activeCardIdx = 0;
 let mainAnim = null;
+let loadedFont = null;
+let lastModifiedJson = null;
 const jsonCache = {};
 
 const STEP_TITLES = {
@@ -63,11 +65,167 @@ const textInput = document.getElementById("textInput");
 const charCounter = document.getElementById("charCounter");
 const colorPicker = document.getElementById("colorPicker");
 const colorDot = document.getElementById("colorDot");
-const textPreview = document.getElementById("textPreview");
 const lottieContainer = document.getElementById("lottieContainer");
+const tgsSizeBadge = document.getElementById("tgsSizeBadge");
 const cardsBar = document.getElementById("cardsBar");
 const gallery = document.getElementById("gallery");
 const statusBox = document.getElementById("statusBox");
+
+function round2(n) {
+  return Math.round(n * 100) / 100;
+}
+
+function hexToLottieRgba(hex) {
+  const h = hex.replace("#", "");
+  const r = parseInt(h.slice(0, 2), 16) / 255;
+  const g = parseInt(h.slice(2, 4), 16) / 255;
+  const b = parseInt(h.slice(4, 6), 16) / 255;
+  return [round2(r), round2(g), round2(b), 1];
+}
+
+// Конвертация текста в векторные кривые Безье Lottie (ty: "sh") через opentype.js
+function textToLottieShapes(text, font, fontSize, colorHex) {
+  if (!font || !text.trim()) return [];
+  const path = font.getPath(text, 0, 0, fontSize);
+  const bb = path.getBoundingBox();
+  const dx = -(bb.x1 + bb.x2) / 2;
+  const dy = -(bb.y1 + bb.y2) / 2;
+
+  const contours = [];
+  let v = [], i = [], o = [], cur = [0, 0];
+
+  for (const cmd of path.commands) {
+    if (cmd.type === "M") {
+      if (v.length) contours.push({ c: false, v, i, o });
+      const p = [round2(cmd.x + dx), round2(cmd.y + dy)];
+      v = [p]; i = [[0, 0]]; o = [[0, 0]]; cur = p;
+    } else if (cmd.type === "L") {
+      const p = [round2(cmd.x + dx), round2(cmd.y + dy)];
+      v.push(p); i.push([0, 0]); o.push([0, 0]); cur = p;
+    } else if (cmd.type === "Q") {
+      const x1 = round2(cmd.x1 + dx), y1 = round2(cmd.y1 + dy);
+      const x2 = round2(cmd.x + dx), y2 = round2(cmd.y + dy);
+      o[o.length - 1] = [round2((2 / 3) * (x1 - cur[0])), round2((2 / 3) * (y1 - cur[1]))];
+      v.push([x2, y2]);
+      i.push([round2((2 / 3) * (x1 - x2)), round2((2 / 3) * (y1 - y2))]);
+      o.push([0, 0]);
+      cur = [x2, y2];
+    } else if (cmd.type === "C") {
+      const x1 = round2(cmd.x1 + dx), y1 = round2(cmd.y1 + dy);
+      const x2 = round2(cmd.x2 + dx), y2 = round2(cmd.y2 + dy);
+      const x3 = round2(cmd.x + dx), y3 = round2(cmd.y + dy);
+      o[o.length - 1] = [round2(x1 - cur[0]), round2(y1 - cur[1])];
+      v.push([x3, y3]);
+      i.push([round2(x2 - x3), round2(y2 - y3)]);
+      o.push([0, 0]);
+      cur = [x3, y3];
+    } else if (cmd.type === "Z") {
+      if (v.length > 1 && v[0][0] === v[v.length - 1][0] && v[0][1] === v[v.length - 1][1]) {
+        i[0] = i[i.length - 1];
+        v.pop(); i.pop(); o.pop();
+      }
+      if (v.length) contours.push({ c: true, v, i, o });
+      v = []; i = []; o = [];
+    }
+  }
+  if (v.length) contours.push({ c: false, v, i, o });
+
+  const items = contours.map((contour, idx) => ({
+    ind: idx,
+    ty: "sh",
+    ix: idx + 1,
+    ks: { a: 0, k: contour },
+    nm: `Path ${idx + 1}`
+  }));
+
+  items.push({
+    ty: "fl",
+    c: { a: 0, k: hexToLottieRgba(colorHex) },
+    o: { a: 0, k: 100 },
+    r: 1,
+    bm: 0,
+    nm: "TextFill"
+  });
+
+  items.push({
+    ty: "tr",
+    p: { a: 0, k: [0, 0] },
+    a: { a: 0, k: [0, 0] },
+    s: { a: 0, k: [100, 100] },
+    r: { a: 0, k: 0 },
+    o: { a: 0, k: 100 },
+    sk: { a: 0, k: 0 },
+    sa: { a: 0, k: 0 },
+    nm: "Transform"
+  });
+
+  return [{
+    ty: "gr",
+    it: items,
+    nm: "UserTextGroup",
+    np: items.length,
+    cix: 2,
+    bm: 0
+  }];
+}
+
+function getLayerStaticPos(layer) {
+  const p = layer?.ks?.p;
+  if (!p) return [0, 0];
+  if (p.a === 0 && Array.isArray(p.k)) return [p.k[0] || 0, p.k[1] || 0];
+  if (p.a === 1 && Array.isArray(p.k) && p.k[0]?.s) return [p.k[0].s[0] || 0, p.k[0].s[1] || 0];
+  return [0, 0];
+}
+
+// Внедрение векторного слоя текста внутрь Lottie JSON с привязкой к parent
+function buildModifiedLottie(baseJson, card) {
+  const clone = JSON.parse(JSON.stringify(baseJson));
+  const shapes = textToLottieShapes(card.text, loadedFont, card.size, card.color);
+  if (!shapes.length) return clone;
+
+  const layers = clone.layers || (clone.layers = []);
+  const maxInd = layers.reduce((m, l) => Math.max(m, l.ind || 0), 0);
+
+  let posX = card.x;
+  let posY = card.y;
+  let parentInd = card.parentInd;
+
+  if (parentInd != null) {
+    const parentLayer = layers.find(l => l.ind === parentInd);
+    if (parentLayer) {
+      const [px, py] = getLayerStaticPos(parentLayer);
+      posX = round2(card.x - px);
+      posY = round2(card.y - py);
+    } else {
+      parentInd = null;
+    }
+  }
+
+  const textLayer = {
+    ddd: 0,
+    ind: maxInd + 1,
+    ty: 4,
+    nm: "UserTextLayer",
+    sr: 1,
+    ks: {
+      o: { a: 0, k: 100 },
+      r: { a: 0, k: card.rot },
+      p: { a: 0, k: [posX, posY, 0] },
+      a: { a: 0, k: [0, 0, 0] },
+      s: { a: 0, k: [100, 100, 100] }
+    },
+    ao: 0,
+    shapes,
+    ip: clone.ip ?? 0,
+    op: clone.op ?? 180,
+    st: 0,
+    bm: 0
+  };
+  if (parentInd != null) textLayer.parent = parentInd;
+
+  layers.unshift(textLayer);
+  return clone;
+}
 
 function goToStep(step) {
   currentStep = step;
@@ -77,10 +235,16 @@ function goToStep(step) {
   document.getElementById("stepLabel").textContent = STEP_TITLES[step];
   document.getElementById("stepNum").textContent = `${step}/3`;
   document.getElementById("progressFill").style.width = `${(step / 3) * 100}%`;
-
   if (step === 3) {
     document.getElementById("summaryPill").textContent = `В паке: ${cards.length} шт.`;
   }
+}
+
+async function ensureFontLoaded() {
+  if (!loadedFont) {
+    loadedFont = await opentype.load("font.ttf");
+  }
+  return loadedFont;
 }
 
 async function loadStickerJson(id) {
@@ -92,16 +256,8 @@ async function loadStickerJson(id) {
 }
 
 function makeCard(stickerId, text = "") {
-  const p = PRESETS[stickerId] || { x: 0, y: 0, size: 26, rot: 0, color: "#ffffff" };
-  return {
-    stickerId,
-    text,
-    color: p.color,
-    x: p.x,
-    y: p.y,
-    size: p.size,
-    rot: p.rot
-  };
+  const p = PRESETS[stickerId] || { x: 256, y: 256, size: 48, rot: 0, color: "#ffffff", parentInd: null };
+  return { stickerId, text, color: p.color, x: p.x, y: p.y, size: p.size, rot: p.rot, parentInd: p.parentInd };
 }
 
 function renderCardsBar() {
@@ -127,31 +283,12 @@ function renderCardsBar() {
   });
 }
 
-function syncActiveCardUI() {
+async function rebuildLiveLottiePreview() {
   const card = cards[activeCardIdx];
-  textInput.value = card.text;
-  charCounter.textContent = `${card.text.length} / 12`;
-  colorPicker.value = card.color;
-  colorDot.style.background = card.color;
+  await ensureFontLoaded();
+  const baseJson = await loadStickerJson(card.stickerId);
+  lastModifiedJson = buildModifiedLottie(baseJson, card);
 
-  textPreview.textContent = card.text || "Ваш текст";
-  textPreview.style.opacity = card.text ? "1" : "0.45";
-  textPreview.style.fontSize = `${card.size}px`;
-  textPreview.style.color = card.color;
-  textPreview.style.textShadow = "0 2px 6px rgba(0,0,0,0.45)";
-  textPreview.style.transform = `translate(${card.x}px, ${card.y}px) rotate(${card.rot}deg)`;
-
-  renderCardsBar();
-}
-
-async function openStep2WithTemplate(id) {
-  selectedTemplate = id;
-  cards = [makeCard(id, "Привет")];
-  activeCardIdx = 0;
-  syncActiveCardUI();
-  goToStep(2);
-
-  const data = await loadStickerJson(id);
   if (mainAnim) mainAnim.destroy();
   lottieContainer.innerHTML = "";
   mainAnim = lottie.loadAnimation({
@@ -159,9 +296,34 @@ async function openStep2WithTemplate(id) {
     renderer: "canvas",
     loop: true,
     autoplay: true,
-    animationData: data,
+    animationData: lastModifiedJson,
     rendererSettings: { clearCanvas: true }
   });
+
+  if (window.pako) {
+    const gz = pako.gzip(JSON.stringify(lastModifiedJson));
+    const kb = (gz.length / 1024).toFixed(1);
+    tgsSizeBadge.textContent = `Размер .tgs: ${kb} КБ / 64 КБ`;
+    tgsSizeBadge.style.color = gz.length > MAX_TGS_BYTES ? "#ff5c77" : "var(--hint)";
+  }
+}
+
+function syncActiveCardUI() {
+  const card = cards[activeCardIdx];
+  textInput.value = card.text;
+  charCounter.textContent = `${card.text.length} / 12`;
+  colorPicker.value = card.color;
+  colorDot.style.background = card.color;
+  renderCardsBar();
+  rebuildLiveLottiePreview();
+}
+
+async function openStep2WithTemplate(id) {
+  selectedTemplate = id;
+  cards = [makeCard(id, "Привет")];
+  activeCardIdx = 0;
+  goToStep(2);
+  syncActiveCardUI();
 }
 
 function initGallery() {
@@ -208,6 +370,18 @@ document.getElementById("btnAddMore").addEventListener("click", () => {
   textInput.focus();
 });
 
+document.getElementById("btnDownloadTgs").addEventListener("click", () => {
+  if (!lastModifiedJson || !window.pako) return;
+  const gz = pako.gzip(JSON.stringify(lastModifiedJson));
+  const blob = new Blob([gz], { type: "application/gzip" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `sticker_${cards[activeCardIdx].stickerId}.tgs`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
 document.getElementById("btnBack1").addEventListener("click", () => goToStep(1));
 document.getElementById("btnToStep3").addEventListener("click", () => goToStep(3));
 document.getElementById("btnBack2").addEventListener("click", () => goToStep(2));
@@ -232,11 +406,11 @@ document.getElementById("btnSubmit").addEventListener("click", async () => {
       stickerId: c.stickerId,
       text: c.text || " ",
       color: c.color,
-      // Перевод координат из 260x260 превью в 512x512 Lottie
-      x: Math.round(256 + c.x * (512 / 260)),
-      y: Math.round(256 + c.y * (512 / 260)),
-      fontSize: Math.round(c.size * (512 / 260)),
-      rot: c.rot
+      x: c.x,
+      y: c.y,
+      fontSize: c.size,
+      rot: c.rot,
+      parentInd: c.parentInd
     })),
     initData: tg?.initData || ""
   };
